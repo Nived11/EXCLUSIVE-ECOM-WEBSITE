@@ -1,2 +1,8 @@
 export {default as Section1} from "./components/Section1"
 export {default as Section2} from "./components/Section2"
+export {default as Section3} from "./components/Section3"
+export {default as Section4} from "./components/Section4"
+export {default as BannerSection} from "./components/BannerSection"
+export {default as Section5} from "./components/Section5"
+export {default as Section6} from "./components/Section6"
+export {default as Section7} from "./components/Section7"

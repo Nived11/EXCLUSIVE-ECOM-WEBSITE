@@ -1,9 +1,10 @@
-import { configureStore } from "@reduxjs/toolkit";
-export const store = configureStore({
+import { configureStore } from '@reduxjs/toolkit';
+import navigationReducer from '../slices/navigationslice';
+
+const store = configureStore({
   reducer: {
-  
+    breadcrumb: navigationReducer, // ✅ name matches useSelector
   },
 });
 
-export type RootState = ReturnType<typeof store.getState>;
-export type AppDispatch = typeof store.dispatch;
+export default store;

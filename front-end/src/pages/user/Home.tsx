@@ -1,10 +1,16 @@
-import { Section1, Section2 } from "../../features/user/Home";
+import { Section1, Section2, Section3, Section4,BannerSection, Section5, Section6, Section7 } from "../../features/user/Home";
 const Home = () => {
  
   return (
-    <div className="min-h-screen bg-white">
+    <div className=" bg-white">
         <Section1/>
         <Section2/>
+        <Section3/>
+        <Section4/>
+        <BannerSection/>
+        <Section5/>
+        <Section6/>
+        <Section7/>
     </div>
   );
 };
