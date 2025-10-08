@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import BackButton from '../../components/common/BackButton';
 // import { useNavigate } from 'react-router-dom';
 
 const Checkout = () => {
@@ -42,8 +43,11 @@ const Checkout = () => {
   return (
     <div className="mb-20 bg-white p-4 md:p-8 ">
      
-
+   
       <div className="max-w-7xl mx-auto">
+         <div className="flex justify-between items-center mb-4">
+      <BackButton/>
+    </div>
         <h1 className="text-4xl font-medium mb-12">Billing Details</h1>
 
         <div className="grid md:grid-cols-2 gap-12">

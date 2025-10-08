@@ -4,12 +4,14 @@ import Footer from "../components/common/Footer";
 
 export default function PublicLayout() {
   return (
-    <div className="min-h-screen flex flex-col">
-      <Header/>
-      
-        <Outlet />
+    <div className="flex flex-col min-h-screen">
+      <Header />
 
-      <Footer/>
+      <main className="flex-grow pt-[100px] sm:pt-[100px]">
+        <Outlet />
+      </main>
+
+      <Footer />
     </div>
   );
 }

@@ -1,5 +1,7 @@
 import { Heart, Eye, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useState, useEffect } from 'react';
+import { Link } from "react-router-dom";
+import { products } from "../../Dummydata.ts/Products";
 
 const Section2 = () => {
   const [timeLeft, setTimeLeft] = useState({
@@ -41,60 +43,10 @@ const Section2 = () => {
     return () => clearInterval(timer);
   }, []);
 
-  const products = [
-    {
-      id: 1,
-      name: 'HAVIT HV-G92 Gamepad',
-      image: 'https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=400&q=80',
-      price: 120,
-      originalPrice: 160,
-      discount: 40,
-      rating: 5,
-      reviews: 88,
-    },
-    {
-      id: 2,
-      name: 'AK-900 Wired Keyboard',
-      image: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=400&q=80',
-      price: 960,
-      originalPrice: 1160,
-      discount: 35,
-      rating: 4,
-      reviews: 75,
-    },
-    {
-      id: 3,
-      name: 'IPS LCD Gaming Monitor',
-      image: 'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=400&q=80',
-      price: 370,
-      originalPrice: 400,
-      discount: 30,
-      rating: 5,
-      reviews: 99,
-    },
-    {
-      id: 4,
-      name: 'S-Series Comfort Chair',
-      image: 'https://images.unsplash.com/photo-1580480055273-228ff5388ef8?w=400&q=80',
-      price: 375,
-      originalPrice: 400,
-      discount: 25,
-      rating: 5,
-      reviews: 99,
-    },
-    {
-      id: 5,
-      name: 'S-Series Comfort Chair',
-      image: 'https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=400&q=80',
-      price: 375,
-      originalPrice: 400,
-      discount: 25,
-      rating: 5,
-      reviews: 99,
-    },
-  ];
 
   const [currentIndex, setCurrentIndex] = useState(0);
+  const visibleProducts = products.slice(currentIndex, currentIndex + 4);
+
 
   const nextProducts = () => {
     if (currentIndex < products.length - 4) {
@@ -192,8 +144,9 @@ const Section2 = () => {
           className="flex transition-transform duration-500 ease-in-out"
           style={{ transform: `translateX(-${currentIndex * 25}%)` }}
         >
-          {products.map((product) => (
+          {visibleProducts.map((product) => (
             <div key={product.id} className="w-full sm:w-1/2 lg:w-1/4 flex-shrink-0 px-2">
+              <Link to={`/productdetails/${product.id}`}>
               <div className="bg-gray-50 rounded-lg group relative">
                 {/* Product Image Container */}
                 <div className="relative bg-gray-100 rounded-t-lg p-8 h-64 flex items-center justify-center overflow-hidden">
@@ -240,6 +193,7 @@ const Section2 = () => {
                   </div>
                 </div>
               </div>
+              </Link>
             </div>
           ))}
         </div>

@@ -74,7 +74,7 @@ const Header = () => {
   };
 
   return (
-    <header className="w-full">
+    <header className="w-full fixed top-0 left-0 z-50">
       {/* Top Banner */}
       <div className="bg-black text-white py-2 px-4 text-sm">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
@@ -125,7 +125,7 @@ const Header = () => {
         <div className="mx-auto px-4 sm:px-6 lg:px-[8%] py-4 flex items-center justify-between">
           {/* Logo */}
           <div className="text-xl sm:text-2xl font-bold">
-            <a href="#" onClick={() => setCurrentPath("/")}>
+            <a href="/" onClick={() => setCurrentPath("/")}>
               Exclusive
             </a>
           </div>
@@ -216,9 +216,9 @@ const Header = () => {
               </button>
 
               {isUserMenuOpen && (
-                <div className="absolute right-0 mt-2 bg-black/40 backdrop-blur-[20px] text-gray-100 rounded-[4px] shadow-lg py-2 w-56 border border-white/30 z-50">
+                <div className="absolute right-0 mt-2 bg-black/80 backdrop-blur-[20px] text-gray-100 rounded-[4px] shadow-lg py-2 w-56 border border-white/30 z-50">
                   <a
-                    href="#"
+                    href="/myaccount"
                     className="flex items-center space-x-3 px-4 py-3 hover:bg-white/20 transition"
                     onClick={() => setIsUserMenuOpen(false)}
                   >

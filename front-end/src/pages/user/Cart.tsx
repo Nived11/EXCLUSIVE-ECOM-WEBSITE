@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Trash2 } from 'lucide-react';
-import { useSelector, useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
-import { setFromPage, resetFromPage } from '../../slices/navigationslice';
+import BackButton from '../../components/common/BackButton';
+
 
 const Cart = () => {
   const [cartItems, setCartItems] = useState([
@@ -12,20 +12,8 @@ const Cart = () => {
 
   const [couponCode, setCouponCode] = useState('');
   const navigate = useNavigate();
-  const dispatch = useDispatch();
 
-  // ✅ Redux breadcrumb
-  const fromPage = useSelector((state: any) => state.breadcrumb.fromPage);
 
-  const handleBreadcrumbClick = () => {
-    if (fromPage === 'Home') navigate('/');
-    else if (fromPage === 'My Account') navigate('/myaccount');
-    else if (fromPage === 'Wishlist') navigate('/wishlist');
-    else navigate('/');
-    dispatch(resetFromPage());
-  };
-
-  // ✅ Cart logic
   const updateQuantity = (id: number, newQuantity: number) => {
     if (newQuantity < 1) return;
     setCartItems(cartItems.map(item =>
@@ -49,27 +37,16 @@ const Cart = () => {
   const total = subtotal + shipping;
 
   const handleCheckout = () => {
-  dispatch(setFromPage('Cart')); // ✅ store current page in Redux
   navigate('/checkout');
 };
 
   return (
     <div className="min-h-screen bg-white p-4 md:p-8">
-      {/* ✅ Breadcrumb */}
-      <div className="max-w-7xl mx-auto mb-8">
-        <div className="text-sm text-gray-500">
-          <span
-            onClick={handleBreadcrumbClick}
-            className="cursor-pointer hover:text-gray-700"
-          >
-            {fromPage}
-          </span>
-          <span className="mx-2">/</span>
-          <span className="text-black">Cart</span>
-        </div>
-      </div>
-
+      
       <div className="max-w-7xl mx-auto">
+        <div className='mb-2'>
+        <BackButton/>
+        </div>
         {/* Cart Table */}
         <div className="mb-8">
           {/* Table Header */}

@@ -8,7 +8,6 @@ const Footer = () => {
     <footer className="bg-black text-white">
       <div className="max-w-7xl mx-auto px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
-          {/* Exclusive Section */}
           <div>
             <h3 className="text-xl font-bold mb-4">Exclusive</h3>
             <p className="text-lg font-semibold mb-4">Subscribe</p>
@@ -24,8 +23,6 @@ const Footer = () => {
               </button>
             </div>
           </div>
-
-          {/* Support Section */}
           <div>
             <h3 className="text-lg font-semibold mb-4">Support</h3>
             <ul className="space-y-3 text-sm">
@@ -38,33 +35,31 @@ const Footer = () => {
               <li>+88015-88888-0999</li>
             </ul>
           </div>
-
-          {/* Account Section */}
           <div>
             <h3 className="text-lg font-semibold mb-4">Account</h3>
             <ul className="space-y-3 text-sm">
               <li>
-                <a href="#" className="hover:text-gray-400 transition">
+                <a href="/myaccount" className="hover:text-gray-400 transition">
                   My Account
                 </a>
               </li>
               <li>
-                <a href="#" className="hover:text-gray-400 transition">
+                <a href="/signup" className="hover:text-gray-400 transition">
                   Login / Register
                 </a>
               </li>
               <li>
-                <a href="#" className="hover:text-gray-400 transition">
+                <a href="/cart" className="hover:text-gray-400 transition">
                   Cart
                 </a>
               </li>
               <li>
-                <a href="#" className="hover:text-gray-400 transition">
+                <a href="/wishlist" className="hover:text-gray-400 transition">
                   Wishlist
                 </a>
               </li>
               <li>
-                <a href="#" className="hover:text-gray-400 transition">
+                <a href="/" className="hover:text-gray-400 transition">
                   Shop
                 </a>
               </li>
@@ -151,8 +146,6 @@ const Footer = () => {
           </div>
         </div>
       </div>
-
-      {/* Copyright */}
       <div className="border-t border-gray-800">
         <div className="max-w-7xl mx-auto px-4 py-4 text-center text-sm text-gray-500">
           <p>© Copyright Exclusive 2025. All right reserved</p>
