@@ -16,10 +16,10 @@ declare global {
 
 //  Login User
 export const login = async (req: Request, res: Response) => {
-  const { email,phone, password } = req.body;
+  const { email, password } = req.body;
 
   try {
-    const user = await User.findOne({ $or: [{ email: email }, { phone: phone }],});
+    const user = await User.findOne({ email });
 
     if (!user) return res.status(400).json({ message: "User not found" });
 
@@ -40,9 +40,9 @@ export const login = async (req: Request, res: Response) => {
       sameSite: "strict",
       secure: process.env.NODE_ENV === "production",
       maxAge: 7 * 24 * 60 * 60 * 1000,
-    }); 
+    });
 
-    res.status(200).json({ message: "Login successful", userId: user._id });
+    res.status(200).json({ message: "Login successful", userId: user._id, email: user.email });
   } catch (error) {
     res.status(500).json({ message: "Server Error" });
   }

@@ -1,22 +1,22 @@
-import { useState } from 'react';
+import { useState } from "react";
+import { useLogin } from "../hooks/useLogin";
+import { useNavigate } from "react-router-dom";
 
 const LoginForm = () => {
-  const [formData, setFormData] = useState({
-    emailOrPhone: '',
-    password: '',
-  });
+  const [formData, setFormData] = useState({ email: "", password: "" });
+  const { loginUser, loading, error } = useLogin();
+  const navigate = useNavigate();
 
-  const handleChange = (e: any) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
-  };
+  const handleChange = (e: any) =>
+    setFormData({ ...formData, [e.target.name]: e.target.value });
 
-  const handleSubmit = (e: any) => {
+  const handleSubmit = async (e: any) => {
     e.preventDefault();
-    console.log('Login submitted:', formData);
-    // Add your login logic here
+    const res = await loginUser({ email: formData.email, password: formData.password });
+    if (res) {
+      // redirect after successful login
+      navigate("/");
+    }
   };
 
   return (
@@ -43,13 +43,14 @@ const LoginForm = () => {
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-6">
+            {error && <p className="text-red-500">{error}</p>}
             {/* Email or Phone Input */}
             <div>
               <input
                 type="text"
-                name="emailOrPhone"
-                placeholder="Email or Phone Number"
-                value={formData.emailOrPhone}
+                name="email"
+                placeholder="Email "
+                value={formData.email}
                 onChange={handleChange}
                 className="w-full px-0 py-3 border-0 border-b-2 border-gray-200 focus:border-gray-400 focus:outline-none text-gray-900 placeholder-gray-400 transition"
                 required
@@ -73,9 +74,10 @@ const LoginForm = () => {
             <div className="flex items-center justify-between gap-4">
               <button
                 type="submit"
-                className="bg-red-500 hover:bg-red-600 text-white font-semibold px-12 py-3 rounded transition"
+                disabled={loading}
+                className="bg-red-500 hover:bg-red-600 text-white font-semibold px-12 py-3 rounded transition disabled:bg-red-400 disabled:cursor-not-allowed"
               >
-                Log In
+                  {loading ? "Logging in..." : "Log In"}
               </button>
               <a
                 href="/forgot-password"
